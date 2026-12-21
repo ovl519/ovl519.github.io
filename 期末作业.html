@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简历</title>
+<style>
+:root {
+  --main: #2fa88a;
+  --main-light: #63c9b0;
+  --blue: #4799eb;
+  --orange: #f2a950;
+  --pink: #f487a1;
+  --bg: #ecf9f5;
+  --text-dark: #22443a;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",sans-serif;}
+body{background:linear-gradient(135deg,#ecf9f5,#dcf3ec,#ecf9f5);min-height:100vh;position:relative;overflow-x:hidden;}
+.mouse-light{
+  position:fixed;
+  width:320px;height:320px;
+  background:radial-gradient(circle,rgba(47,168,138,0.18),transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:0;
+}
+.container{max-width:1100px;margin:0 auto;padding:30px 20px;position:relative;z-index:1;}
+.nav{
+  position:sticky;top:20px;
+  margin:0 auto 40px;
+  width:fit-content;
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.7);
+  border-radius:999px;
+  padding:12px 24px;
+  box-shadow:0 8px 24px rgba(47,168,138,0.12);
+  animation:dropIn .6s ease-out;
+}
+.nav a{
+  color:#1f4438;text-decoration:none;margin:0 10px;
+  transition:0.3s;
+  font-weight:500;
+}
+.nav a:hover{color:var(--main);text-shadow:0 0 6px rgba(47,168,138,0.3);}
+@keyframes dropIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.hero{text-align:center;margin-bottom:60px;}
+.avatar{
+  width:130px;height:130px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--main),var(--main-light));
+  color:white;font-size:44px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  box-shadow:0 10px 30px rgba(47,168,138,0.25);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.hero h1{
+  font-size:34px;
+  background:linear-gradient(90deg,var(--main),var(--main-light));
+  -webkit-background-clip:text;color:transparent;
+}
+.hero .slogan{color:var(--text-dark);margin-top:8px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6;font-weight:500;}
+.section{margin-bottom:50px;opacity:1;transform:translateY(0);transition:0.7s ease;}
+.section-title{
+  display:flex;align-items:center;gap:12px;margin-bottom:20px;
+}
+.title-line{
+  width:5px;height:28px;background:linear-gradient(var(--main),var(--main-light));
+  border-radius:4px;transition:0.3s;
+}
+.section:hover .title-line{height:38px;}
+.title-text{
+  font-size:24px;
+  background:linear-gradient(90deg,var(--main),var(--main-light));
+  -webkit-background-clip:text;color:transparent;
+}
+.dots{display:flex;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;animation:bounce 1.2s ease-in-out infinite;}
+.dot:nth-child(1){background:var(--blue);animation-delay:0s;}
+.dot:nth-child(2){background:var(--orange);animation-delay:0.2s;}
+.dot:nth-child(3){background:var(--pink);animation-delay:0.4s;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.card-wrap{display:grid;gap:16px;}
+.card{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.75);
+  border-radius:18px;
+  padding:22px;
+  overflow:hidden;
+  position:relative;
+  transition:0.3s ease;
+}
+.card::before{
+  content:"";
+  position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--main),var(--blue),var(--orange),var(--pink),var(--main));
+}
+.card .shine{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.6s ease;
+}
+.card:hover .shine{transform:translateX(100%);}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 30px rgba(47,168,138,0.15);
+}
+.card p, .card h3{color:var(--text-dark);}
+.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.about-item{
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(8px);
+  border-radius:14px;padding:16px;
+  position:relative;overflow:hidden;
+}
+.about-item:nth-child(1)::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);}
+.about-item:nth-child(2)::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange);}
+.about-item:nth-child(3)::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--pink);}
+.about-item:nth-child(4)::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--main);}
+.about-item strong, .about-item p{color:var(--text-dark);}
+.skill-item{margin-bottom:14px;}
+.skill-name{margin-bottom:6px;color:var(--text-dark);font-weight:500;}
+.bar-box{width:100%;height:10px;background:#d7eee7;border-radius:999px;overflow:hidden;}
+.bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--main),var(--main-light));
+  border-radius:999px;
+  position:relative;
+  transition:width 1s ease;
+}
+.bar::after{
+  content:"";
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,transparent,#ffffff,transparent);
+  animation:shimmer 1.6s linear infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.tag{
+  display:inline-block;padding:6px 12px;margin:4px;
+  background:rgba(47,168,138,0.12);color:var(--main);
+  border-radius:999px;transition:0.3s;
+  font-weight:500;
+}
+.tag:hover{transform:scale(1.08);background:linear-gradient(90deg,var(--main),var(--main-light));color:white;}
+@media (max-width:768px){
+  .about-grid{grid-template-columns:1fr 1fr;}
+  .nav{padding:10px 14px;}
+  .nav a{margin:0 5px;font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="mouse-light"></div>
+<div class="container">
+  <div class="nav">
+    <a href=" ">关于我</a >
+    <a href="#edu">教育背景</a >
+    <a href="#award">获奖竞赛</a >
+    <a href="#intern">实习经历</a >
+    <a href="#project">项目经历</a >
+    <a href="#skill">专业技能</a >
+    <a href="#eval">自我评价</a >
+  </div>
+
+  <section class="hero">
+    <div class="avatar">郝</div>
+    <h1>郝一诺 | 数据科学与大数据专业</h1>
+    <p class="slogan">热爱数据方向，持续学习编程与数据分析，愿意踏实沉淀，不断打磨自己的技术能力。</p >
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">关于我</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <p>我是大连海洋大学大二学生，就读数据科学与大数据专业。对数据分析、Java开发、数据库方向抱有浓厚兴趣，平时主动练习代码，完成课程项目。性格耐心，遇到难题愿意慢慢调试、查阅资料，不轻易放弃。</p >
+      </div>
+    </div>
+    <div class="about-grid" style="margin-top:16px;">
+      <div class="about-item"><strong>🎯 学习方向</strong><p style="margin-top:6px;font-size:14px;">Java、MySQL、数据分析、前端基础</p ></div>
+      <div class="about-item"><strong>🤝 做事风格</strong><p style="margin-top:6px;font-size:14px;">细心，重视规范，喜欢分步完成任务</p ></div>
+      <div class="about-item"><strong>✨ 个人爱好</strong><p style="margin-top:6px;font-size:14px;">听歌，看悬疑剧集，研究网页效果</p ></div>
+      <div class="about-item"><strong>🚀 未来目标</strong><p style="margin-top:6px;font-size:14px;">积累项目经验，成为合格的数据方向开发者</p ></div>
+    </div>
+  </section>
+    <section class="section" id="edu">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">教育背景</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <h3>大连海洋大学｜数据科学与大数据技术</h3>
+        <p style="margin:8px 0;color:#333;">本科在读 · 大二</p >
+        <div>
+          <span class="tag">Java程序设计</span>
+          <span class="tag">数据库原理</span>
+          <span class="tag">概率论与数理统计</span>
+          <span class="tag">Web前端</span>
+          <span class="tag">数据挖掘基础</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="award">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">获奖与竞赛</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <h3>校级程序设计竞赛 · 优秀奖</h3>
+        <p style="margin:8px 0;color:#333;">参与校内程序设计竞赛，练习基础算法、逻辑思维，独立完成多道编程题目，学习调试思路，锻炼自己的代码能力。</p >
+      </div>
+      <div class="card">
+        <div class="shine"></div>
+        <h3>校级二等奖学金</h3>
+        <p style="margin:8px 0;color:#333;">在校期间认真完成课程学习，保持稳定成绩，获得二等奖学金，持续夯实专业基础。</p >
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="intern">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">实习经历</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <h3>学校实验室项目助理（暑期）</h3>
+        <p style="margin:8px 0;color:#333;">协助实验室整理数据文档，辅助调试简易程序，学习项目开发流程，熟悉团队沟通与文档规范。</p >
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="project">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">项目经历</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <h3>海洋牧场病害智能诊断系统（课程项目）</h3>
+        <p style="margin:8px 0;color:#333;">参与推理机模块设计，整理规则，理解专家系统基础逻辑，练习需求分析与文档撰写。</p >
+      </div>
+      <div class="card">
+        <div class="shine"></div>
+        <h3>个人动态简历网页（本页面）</h3>
+        <p style="margin:8px 0;color:#333;">独立制作静态简历网页，实现玻璃拟态、滚动动画、悬浮动效、渐变配色等前端效果。</p >
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skill">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">专业技能</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <div class="skill-item">
+          <div class="skill-name">Java 基础 <span style="float:right;">70%</span></div>
+          <div class="bar-box"><div class="bar" data-level="70"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">MySQL 数据库 <span style="float:right;">65%</span></div>
+          <div class="bar-box"><div class="bar" data-level="65"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Web 前端 HTML/CSS <span style="float:right;">75%</span></div>
+          <div class="bar-box"><div class="bar" data-level="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Python 数据分析基础 <span style="float:right;">60%</span></div>
+          <div class="bar-box"><div class="bar" data-level="60"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="eval">
+    <div class="section-title">
+      <div class="title-line"></div>
+      <span class="title-text">自我评价</span>
+      <div class="dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="card-wrap">
+      <div class="card">
+        <div class="shine"></div>
+        <p>作为数据科学方向的学生，我清楚自己还有很多需要学习的内容。我乐于接收新知识，写代码遇到报错会耐心排查；做事有条理，愿意按计划推进任务。后续希望继续深耕数据、后端相关技术，多做实战项目，持续提升自己的工程能力。</p >
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const light = document.querySelector('.mouse-light');
+document.addEventListener('mousemove',e=>{
+  light.style.left = e.clientX + 'px';
+  light.style.top = e.clientY + 'px';
+})
+const bars = document.querySelectorAll('.bar');
+window.onload = function(){
+  bars.forEach(b=>{
+    b.style.width = b.dataset.level + '%';
+  })
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.onclick = function(e){
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+  }
+})
+</script>
+</body>
+</html>
